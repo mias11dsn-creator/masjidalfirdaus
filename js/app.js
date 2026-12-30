@@ -69,9 +69,9 @@ function hydrateShell() {
   const s = getState().settings;
   const customLogo = MASJID_CONFIG.branding.customLogoUrl;
   const logoHtml = customLogo
-    ? `<img class="brand-emblem" src="${escapeHtml(customLogo)}" alt="Logo ${escapeHtml(s.namaResmi)}" style="border-radius:10px;object-fit:contain;">`
-    : renderLogoEmblemSVG();
-
+    const logoHtml = customLogo
+  ? `<img class="brand-emblem" src="${escapeHtml(customLogo)}" alt="Logo ${escapeHtml(s.namaResmi)}" style="background:#ffffff;padding:4px;border-radius:11px;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,0.24);">`
+  : renderLogoEmblemSVG();
   // Sidebar Brand
   document.getElementById('sidebar-brand-lockup').innerHTML = `
     ${logoHtml}
