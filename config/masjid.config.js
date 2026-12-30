@@ -36,7 +36,7 @@ export const MASJID_CONFIG = {
    * Isi customLogoUrl (mis. 'assets/images/logo-masjid.png') jika takmir ingin memakai PNG/SVG eksternal.
    */
   branding: {
-    customLogoUrl: 'assets/images/alfirdaus.jpeg',
+    customLogoUrl: 'assets/images/alfirdaus.jpeg', // Logo resmi Masjid Al Firdaus
     qris: {
       imageUrl: '', // Isi mis. 'assets/images/qris-masjid.png' saat file QRIS asli sudah siap
       merchantName: 'DKM MASJID AL FIRDAUS',
