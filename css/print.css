@@ -1,0 +1,103 @@
+/* ==========================================================================
+   PRINT STYLES — Kertas A4 Bersih Tanpa Menu Navigasi Web
+   Mendukung Kop Surat Resmi, Laporan Kas, Tanda Terima Zakat, Rekap Qurban.
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 14mm 14mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print,
+  .sidebar,
+  .topbar,
+  .mobile-overlay,
+  .app-footer,
+  .toast-container,
+  .tv-overlay {
+    display: none !important;
+  }
+
+  /* Sembunyikan seluruh konten non-target saat printSection() aktif */
+  body.print-mode-active .app-shell,
+  body.print-mode-active .modal:not(.has-print-target) {
+    visibility: hidden;
+  }
+
+  body.print-mode-active .print-target,
+  body.print-mode-active .print-target * {
+    visibility: visible !important;
+  }
+
+  body.print-mode-active .print-target {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  /* Pastikan modal tanda terima bisa dicetak rapi */
+  .modal.is-open .print-target {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+    padding: 12mm !important;
+    background: #ffffff !important;
+  }
+
+  .a4-paper {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 4mm 2mm !important;
+    min-height: 255mm !important;
+  }
+
+  .kop-divider {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .kop-org,
+  .kop-contact,
+  .surat-salam,
+  .surat-dates-right .hijri,
+  .brand-emblem {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .surat-schedule-box {
+    background: #f5f7f6 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  table.data-table th {
+    background: #eef2f0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  table.data-table tr {
+    page-break-inside: avoid;
+  }
+}
