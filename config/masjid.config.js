@@ -431,12 +431,11 @@ export const MASJID_CONFIG = {
     sessionMinutes: 120,   // Sesi login otomatis terkunci setelah 120 menit
     accounts: [
       {
-        {
-  nama: 'Bp.Warnadi',
-  jabatan: 'Bendahara',
-  passwordHash: '922ab94506eb59d7c970bd9f1d377b3eeb9ab32f6d389126c11a730efea7acda',
-  password: ''
-},
+        nama: 'Admin Utama DKM',
+        jabatan: 'Ketua / Pengurus Inti',
+        // Hash SHA-256 dari: alfirdaus2026 (ganti lewat menu Password Admin!)
+        passwordHash: '3e481c93c40a1e591ccb74d7b3c4b756aa77bf1d4f6f5c2230493e4717a67fdf',
+        password: '' // Biarkan kosong jika sudah memakai passwordHash
       }
       // Contoh menambah akun admin kedua (hapus tanda // di awal baris):
       // ,{
