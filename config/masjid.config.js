@@ -412,5 +412,38 @@ export const MASJID_CONFIG = {
     tujuan: 'Seluruh Pengurus DKM Masjid Al Firdaus',
     waktuTempat: 'Sabtu, 02 Januari 2027 | Pukul 19.30 WIB (Ba\'da Isya) — Ruang Utama Masjid Al Firdaus',
     isi: 'Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu Pengurus DKM Masjid Al Firdaus untuk menghadiri Rapat Koordinasi & Evaluasi Program Kerja serta persiapan kegiatan dakwah dan sosial kemasyarakatan mendatang. Mengingat pentingnya agenda tersebut, kami sangat mengharapkan kehadiran Bapak/Ibu tepat pada waktunya.'
+  },
+
+  /**
+   * Pengaturan Password Mode Admin Takmir
+   * -----------------------------------------------------------------------
+   * Password bawaan contoh: alfirdaus2026 (SEGERA GANTI setelah deploy!)
+   *
+   * Cara menambah / mengganti password untuk semua perangkat (via GitHub):
+   *   1. Login Admin di web → klik tombol "Password" di bawah Admin/Publik.
+   *   2. Isi Nama, Jabatan, dan Password baru → salin kode SHA-256 yang muncul.
+   *   3. Tempel objek baru tersebut ke dalam daftar `accounts: [ ... ]` di bawah.
+   *   4. Simpan & Commit ke GitHub → Netlify otomatis update.
+   */
+  adminAuth: {
+    enabled: true,
+    defaultRole: 'public', // 'public' agar jamaah tidak langsung melihat tombol edit
+    sessionMinutes: 120,   // Sesi login otomatis terkunci setelah 120 menit
+    accounts: [
+      {
+        nama: 'Admin Utama DKM',
+        jabatan: 'Ketua / Pengurus Inti',
+        // Hash SHA-256 dari: alfirdaus2026 (ganti lewat menu Password Admin!)
+        passwordHash: '3e481c93c40a1e591ccb74d7b3c4b756aa77bf1d4f6f5c2230493e4717a67fdf',
+        password: '' // Biarkan kosong jika sudah memakai passwordHash
+      }
+      // Contoh menambah akun admin kedua (hapus tanda // di awal baris):
+      // ,{
+      //   nama: 'Bp. Warnadi',
+      //   jabatan: 'Bendahara',
+      //   passwordHash: 'TEMPEL_HASIL_SHA256_DI_SINI',
+      //   password: ''
+      // }
+    ]
   }
 };

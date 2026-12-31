@@ -76,3 +76,13 @@ Lalu buka `http://localhost:8080` di browser. (Atau deploy langsung ke GitHub Pa
 6. **Mencetak Kop Surat Resmi (A4 / PDF):**
    - Buka menu **Kop Surat**, isi Nomor, Lampiran, Perihal, Tanggal Masehi & Hijriah, serta isi surat.
    - Klik **Cetak / Simpan PDF** → pilih tujuan printer atau **Save as PDF** dengan ukuran kertas **A4**. Menu navigasi web otomatis disembunyikan saat dicetak.
+
+7. **Password Mode Admin Takmir (Cara Pakai & Menambah Password):**
+   - Saat pertama kali dibuka, website berada di **Mode Publik** (tombol **Admin** memiliki ikon gembok).
+   - Password bawaan contoh: `alfirdaus2026` *(segera ganti setelah deploy)*.
+   - **Cara menambah password baru:**
+     1. Login ke Mode **Admin** → klik tombol **Password** tepat di bawah switcher Admin/Publik.
+     2. Isi **Nama Pengurus**, **Jabatan**, dan **Password Baru** → klik **Tambah Password Lokal & Buat Hash**.
+     3. Password langsung aktif di perangkat tersebut (hash SHA-256).
+     4. Agar berlaku di **semua HP/laptop**, klik **Salin Kode** lalu tempel ke dalam `adminAuth.accounts: [ ... ]` pada `config/masjid.config.js` di GitHub → **Commit changes**.
+   - Klik **Kunci** untuk mengunci kembali Mode Admin ke Mode Publik. *(Catatan: pada web statis GitHub/Netlify, password client-side ini menjaga dari klik/ubah tidak sengaja oleh jamaah; gunakan selalu hash SHA-256 agar password asli tidak tampil di source GitHub.)*

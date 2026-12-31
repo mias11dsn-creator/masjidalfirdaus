@@ -15,6 +15,17 @@ import {
   calculateKasSummary
 } from './store.js';
 import {
+  isAuthEnabled,
+  isAdminAuthenticated,
+  getAdminSession,
+  verifyAdminPassword,
+  clearAdminSession,
+  getAllAccounts,
+  addLocalAdminAccount,
+  removeLocalAdminAccount,
+  buildAccountConfigSnippet
+} from './auth.js';
+import {
   PRAYER_META,
   loadPrayerSchedule,
   getPrayerSchedule,
@@ -28,8 +39,10 @@ import {
   getMasehiDateString,
   getHijriDateString,
   buildWhatsAppUrl,
+  copyToClipboard,
   showToast,
   openConfirmModal,
+  openModal,
   closeModal
 } from './utils.js';
 
@@ -140,16 +153,85 @@ function toggleMobileSidebar(show) {
   document.getElementById('mobile-overlay')?.classList.toggle('is-open', show);
 }
 
-function setRole(role) {
+function updateAdminUiIndicators(role) {
+  const authed = isAdminAuthenticated();
+  const sess = getAdminSession();
+  const adminBtn = document.getElementById('role-admin-btn');
+  const publicBtn = document.getElementById('role-public-btn');
+  const label = document.getElementById('admin-session-label');
+  const pwBtn = document.getElementById('open-admin-pw-btn');
+  const lockBtn = document.getElementById('admin-logout-btn');
+
+  if (adminBtn) {
+    adminBtn.innerHTML = `${icon(isAuthEnabled() && !authed ? 'lock' : 'unlock', 'xs')}<span>Admin</span>`;
+    adminBtn.classList.toggle('is-active', role === 'admin');
+  }
+  if (publicBtn) {
+    publicBtn.classList.toggle('is-active', role === 'public');
+  }
+  if (label) {
+    label.innerHTML = `${icon('shield', 'xs')}<span>${escapeHtml(sess?.nama || 'Admin DKM')}</span>`;
+  }
+  if (pwBtn) pwBtn.innerHTML = `${icon('key', 'xs')}<span>Password</span>`;
+  if (lockBtn) lockBtn.innerHTML = `${icon('lock', 'xs')}<span>Kunci</span>`;
+}
+
+function openAdminLoginModal() {
+  const errEl = document.getElementById('admin-login-error');
+  const pwInput = document.getElementById('admin-login-pw');
+  if (errEl) errEl.classList.remove('is-visible');
+  if (pwInput) {
+    pwInput.value = '';
+    pwInput.type = 'password';
+  }
+  document.querySelectorAll('[data-toggle-pw="admin-login-pw"]').forEach(btn => {
+    btn.innerHTML = icon('eye', 'sm');
+  });
+  toggleMobileSidebar(false);
+  openModal('modal-admin-login');
+  setTimeout(() => pwInput?.focus(), 80);
+}
+
+function renderAdminAccountsList() {
+  const listEl = document.getElementById('admin-accounts-list');
+  if (!listEl) return;
+  const accounts = getAllAccounts();
+  listEl.innerHTML = accounts.map(acc => `
+    <div class="admin-account-item">
+      <div>
+        <div style="font-weight:800;">${escapeHtml(acc.nama)}</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(acc.jabatan || 'Takmir')} &bull; <span class="badge ${acc.source === 'config' ? 'badge-emerald' : 'badge-gold'}" style="padding:1px 7px;font-size:0.64rem;">${acc.source === 'config' ? 'Config GitHub' : 'Lokal Browser'}</span></div>
+      </div>
+      ${acc.source === 'local'
+        ? `<button type="button" class="btn btn-danger-soft btn-icon-only" data-del-local-pw="${escapeHtml(acc.id)}" title="Hapus Password Lokal">${icon('trash', 'xs')}</button>`
+        : `<span style="font-size:0.7rem;color:var(--text-muted);">Edit di config</span>`}
+    </div>
+  `).join('') || '<div class="empty-state">Belum ada akun admin.</div>';
+
+  listEl.querySelectorAll('[data-del-local-pw]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      removeLocalAdminAccount(btn.dataset.delLocalPw);
+      renderAdminAccountsList();
+      showToast('Password lokal berhasil dihapus.');
+    });
+  });
+}
+
+function setRole(role, silent = false) {
+  if (role === 'admin' && !isAdminAuthenticated()) {
+    openAdminLoginModal();
+    return;
+  }
   document.body.setAttribute('data-role', role);
-  document.getElementById('role-admin-btn')?.classList.toggle('is-active', role === 'admin');
-  document.getElementById('role-public-btn')?.classList.toggle('is-active', role === 'public');
-  showToast(
-    role === 'admin'
-      ? 'Mode Admin Takmir aktif — formulir kelola data tersedia.'
-      : 'Mode Publik Jamaah aktif — tampilan hanya baca.',
-    'info'
-  );
+  updateAdminUiIndicators(role);
+  if (!silent) {
+    showToast(
+      role === 'admin'
+        ? 'Mode Admin Takmir aktif — formulir kelola data tersedia.'
+        : 'Mode Publik Jamaah aktif — tampilan hanya baca.',
+      'info'
+    );
+  }
 }
 
 function renderTvOverlayData() {
@@ -265,6 +347,85 @@ function bindGlobalEvents() {
     btn.addEventListener('click', () => setRole(btn.dataset.roleSet));
   });
 
+  // Tombol Password & Kunci di sidebar Admin
+  document.getElementById('open-admin-pw-btn')?.addEventListener('click', () => {
+    renderAdminAccountsList();
+    document.getElementById('admin-snippet-wrap').style.display = 'none';
+    document.getElementById('admin-add-pw-form')?.reset();
+    document.querySelectorAll('[data-toggle-pw="new-admin-pw"]').forEach(b => {
+      b.innerHTML = icon('eye', 'sm');
+    });
+    const npw = document.getElementById('new-admin-pw');
+    if (npw) npw.type = 'password';
+    toggleMobileSidebar(false);
+    openModal('modal-admin-password');
+  });
+
+  document.getElementById('admin-logout-btn')?.addEventListener('click', () => {
+    clearAdminSession();
+    setRole('public', true);
+    showToast('Mode Admin dikunci. Kembali ke Mode Publik.', 'info');
+  });
+
+  // Toggle tampilkan/sembunyikan password
+  document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+    btn.innerHTML = icon('eye', 'sm');
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.togglePw);
+      if (!target) return;
+      const show = target.type === 'password';
+      target.type = show ? 'text' : 'password';
+      btn.innerHTML = icon(show ? 'eyeOff' : 'eye', 'sm');
+    });
+  });
+
+  // Submit form Login Admin
+  document.getElementById('admin-login-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = document.getElementById('admin-login-pw');
+    const errEl = document.getElementById('admin-login-error');
+    const submitBtn = document.getElementById('admin-login-submit');
+    errEl?.classList.remove('is-visible');
+    if (submitBtn) submitBtn.disabled = true;
+    const session = await verifyAdminPassword(input?.value || '');
+    if (submitBtn) submitBtn.disabled = false;
+
+    if (!session) {
+      errEl?.classList.add('is-visible');
+      input?.focus();
+      input?.select();
+      return;
+    }
+
+    closeModal('modal-admin-login');
+    setRole('admin', true);
+    showToast(`Selamat datang, ${session.nama}! Mode Admin aktif.`);
+  });
+
+  // Submit form Tambah Password Lokal + Generator Hash SHA-256
+  let lastSnippet = '';
+  document.getElementById('admin-add-pw-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nama = document.getElementById('new-admin-nama').value.trim();
+    const jabatan = document.getElementById('new-admin-jabatan').value.trim();
+    const password = document.getElementById('new-admin-pw').value;
+    if (password.length < 6) {
+      showToast('Password minimal 6 karakter.', 'error');
+      return;
+    }
+    const created = await addLocalAdminAccount({ nama, jabatan, password });
+    lastSnippet = buildAccountConfigSnippet(created);
+    document.getElementById('admin-snippet-code').textContent = lastSnippet;
+    document.getElementById('admin-snippet-wrap').style.display = 'block';
+    renderAdminAccountsList();
+    e.target.reset();
+    showToast(`Password untuk "${created.nama}" tersimpan di perangkat ini & kode hash siap disalin!`);
+  });
+
+  document.getElementById('copy-admin-snippet-btn')?.addEventListener('click', () => {
+    if (lastSnippet) copyToClipboard(lastSnippet, 'Kode SHA-256 siap ditempel ke config/masjid.config.js!');
+  });
+
   document.getElementById('sidebar-tv-btn')?.addEventListener('click', openTvMode);
   document.getElementById('topbar-tv-btn')?.addEventListener('click', openTvMode);
   document.getElementById('tv-close-btn')?.addEventListener('click', closeTvMode);
@@ -320,6 +481,11 @@ onPrayerScheduleUpdate(() => {
 window.addEventListener('DOMContentLoaded', () => {
   hydrateShell();
   bindGlobalEvents();
+  const initialRole = isAuthEnabled()
+    ? (isAdminAuthenticated() ? 'admin' : (MASJID_CONFIG.adminAuth?.defaultRole || 'public'))
+    : 'admin';
+  document.body.setAttribute('data-role', initialRole);
+  updateAdminUiIndicators(initialRole);
   navigateTo('dashboard');
   tickClock(true);
   setInterval(() => tickClock(false), 1000);

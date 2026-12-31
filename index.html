@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/print.css">
 </head>
-<body data-role="admin">
+<body data-role="public">
   <div class="app-shell">
     <!-- Mobile Drawer Backdrop -->
     <div id="mobile-overlay" class="mobile-overlay" aria-hidden="true"></div>
@@ -31,8 +31,15 @@
 
       <div class="role-switcher-wrap">
         <div class="role-switcher" role="group" aria-label="Mode Akses">
-          <button type="button" id="role-admin-btn" class="role-btn is-active" data-role-set="admin">Admin</button>
-          <button type="button" id="role-public-btn" class="role-btn role-btn--public" data-role-set="public">Publik</button>
+          <button type="button" id="role-admin-btn" class="role-btn" data-role-set="admin">Admin</button>
+          <button type="button" id="role-public-btn" class="role-btn role-btn--public is-active" data-role-set="public">Publik</button>
+        </div>
+        <div id="admin-tools-row" class="admin-tools-row admin-only">
+          <span id="admin-session-label" class="admin-session-label">Admin aktif</span>
+          <div class="admin-tools-actions">
+            <button type="button" id="open-admin-pw-btn" class="admin-mini-btn" title="Kelola / Tambah Password Admin">Password</button>
+            <button type="button" id="admin-logout-btn" class="admin-mini-btn admin-mini-btn--lock" title="Kunci Kembali Mode Admin">Kunci</button>
+          </div>
         </div>
       </div>
 
@@ -222,8 +229,88 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: LOGIN ADMIN TAKMIR ==================== -->
+  <div id="modal-admin-login" class="modal no-print" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel modal-panel--sm" style="text-align:left;max-width:420px;">
+      <div class="flex-between mb-3" style="flex-wrap:nowrap;align-items:flex-start;">
+        <div style="flex:1;min-width:0;">
+          <h3 style="margin:0;font-size:1.08rem;font-weight:800;">Masuk Mode Admin Takmir</h3>
+          <p style="margin:3px 0 0;font-size:0.78rem;color:var(--text-muted);">Masukkan password pengurus DKM untuk membuka fitur kelola data.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-icon-only" style="flex-shrink:0;" data-close-modal="modal-admin-login" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="admin-login-form" autocomplete="off">
+        <div class="field">
+          <label for="admin-login-pw">Password Admin</label>
+          <div class="pw-input-wrap">
+            <input type="password" id="admin-login-pw" class="input" placeholder="Ketik password admin..." required>
+            <button type="button" class="pw-eye-btn" data-toggle-pw="admin-login-pw" aria-label="Tampilkan Password"></button>
+          </div>
+        </div>
+        <div id="admin-login-error" class="login-error" role="alert">Password salah. Silakan coba lagi.</div>
+        <div class="flex-gap mt-4" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-admin-login">Batal</button>
+          <button type="submit" id="admin-login-submit" class="btn btn-primary">Masuk Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KELOLA & TAMBAH PASSWORD ADMIN ==================== -->
+  <div id="modal-admin-password" class="modal no-print" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel" style="max-width:580px;">
+      <div class="flex-between mb-3">
+        <div>
+          <h3 style="margin:0;font-size:1.08rem;font-weight:800;">Kelola &amp; Tambah Password Admin</h3>
+          <p style="margin:3px 0 0;font-size:0.78rem;color:var(--text-muted);">Tambah akun pengurus baru di perangkat ini atau salin kode SHA-256 ke GitHub.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-icon-only" data-close-modal="modal-admin-password" aria-label="Tutup">&times;</button>
+      </div>
+
+      <form id="admin-add-pw-form" class="form-grid cols-2" style="gap:10px;" autocomplete="off">
+        <div class="field">
+          <label for="new-admin-nama">Nama Pengurus / Label</label>
+          <input type="text" id="new-admin-nama" class="input" placeholder="Misal: Bp. Warnadi" required>
+        </div>
+        <div class="field">
+          <label for="new-admin-jabatan">Jabatan</label>
+          <input type="text" id="new-admin-jabatan" class="input" placeholder="Misal: Bendahara" required>
+        </div>
+        <div class="field span-2">
+          <label for="new-admin-pw">Password Baru (minimal 6 karakter)</label>
+          <div class="pw-input-wrap">
+            <input type="password" id="new-admin-pw" class="input" minlength="6" placeholder="Buat password yang kuat..." required>
+            <button type="button" class="pw-eye-btn" data-toggle-pw="new-admin-pw" aria-label="Tampilkan Password"></button>
+          </div>
+        </div>
+        <div class="span-2 flex-gap" style="justify-content:flex-end;">
+          <button type="submit" class="btn btn-primary btn-sm">Tambah Password Lokal &amp; Buat Hash</button>
+        </div>
+      </form>
+
+      <div id="admin-snippet-wrap" class="mt-3" style="display:none;">
+        <div class="flex-between">
+          <strong style="font-size:0.78rem;">Kode Siap Tempel ke <code>config/masjid.config.js</code> (GitHub):</strong>
+          <button type="button" id="copy-admin-snippet-btn" class="btn btn-gold btn-sm">Salin Kode</button>
+        </div>
+        <pre id="admin-snippet-code" class="hash-snippet-box"></pre>
+        <p style="margin:6px 0 0;font-size:0.72rem;color:var(--text-muted);">
+          Tempel di dalam <code>adminAuth.accounts: [ ... ]</code> lalu Commit di GitHub agar password berlaku di semua HP/laptop.
+        </p>
+      </div>
+
+      <div class="divider"></div>
+      <div style="font-size:0.8rem;font-weight:800;margin-bottom:8px;">Daftar Akun Admin Aktif</div>
+      <div id="admin-accounts-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+      <div class="helper-note mt-4">
+        <strong>Catatan keamanan:</strong> Karena website ini statis (GitHub &amp; Netlify tanpa server database), fitur password ini melindungi dari klik/ubah tidak sengaja oleh jamaah. Gunakan hash <code>SHA-256</code> di <code>config/masjid.config.js</code> agar password asli tidak tertulis terbuka di repository publik.
+      </div>
+    </div>
+  </div>
+
   <div id="toast-container" class="toast-container no-print"></div>
 
-  <script type="module" src="js/app.js?v=20261230"></script>
+  <script type="module" src="js/app.js?v=20261231"></script>
 </body>
 </html>
