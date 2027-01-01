@@ -46,6 +46,7 @@
       <nav class="sidebar-nav" id="sidebar-nav">
         <div class="nav-group-label">Menu Utama</div>
         <button type="button" class="nav-link is-active" data-nav="dashboard"></button>
+        <button type="button" class="nav-link" data-nav="murottal"></button>
         <button type="button" class="nav-link" data-nav="jadwal"></button>
         <button type="button" class="nav-link" data-nav="kas"></button>
         <button type="button" class="nav-link" data-nav="zakat-qurban"></button>
@@ -91,22 +92,25 @@
         <!-- 1. BERANDA TAKMIR -->
         <section id="view-dashboard" class="view-section is-active" aria-label="Beranda Takmir"></section>
 
-        <!-- 2. JADWAL SHOLAT, IMAM HARIAN & KAJIAN RUTIN -->
+        <!-- 2. MUROTTAL HARAMAIN 24 JAM -->
+        <section id="view-murottal" class="view-section" aria-label="Murottal Haramain 24 Jam"></section>
+
+        <!-- 3. JADWAL SHOLAT, IMAM HARIAN & KAJIAN RUTIN -->
         <section id="view-jadwal" class="view-section" aria-label="Jadwal dan Imam Harian"></section>
 
-        <!-- 3. KEUANGAN KAS & INFAK QRIS -->
+        <!-- 4. KEUANGAN KAS & INFAK QRIS -->
         <section id="view-kas" class="view-section" aria-label="Kas dan Infak"></section>
 
-        <!-- 4. ZAKAT FITRAH & QURBAN -->
+        <!-- 5. ZAKAT FITRAH & QURBAN -->
         <section id="view-zakat-qurban" class="view-section" aria-label="Zakat Fitrah dan Qurban"></section>
 
-        <!-- 5. SUSUNAN PENGURUS, JAMAAH & INVENTARIS -->
+        <!-- 6. SUSUNAN PENGURUS, JAMAAH & INVENTARIS -->
         <section id="view-pengurus" class="view-section" aria-label="Susunan Pengurus"></section>
 
-        <!-- 6. GALERI KEGIATAN -->
+        <!-- 7. GALERI KEGIATAN -->
         <section id="view-galeri" class="view-section" aria-label="Galeri Kegiatan"></section>
 
-        <!-- 7. KOP SURAT RESMI A4 -->
+        <!-- 8. KOP SURAT RESMI A4 -->
         <section id="view-kop-surat" class="view-section" aria-label="Kop Surat Resmi"></section>
       </main>
 
@@ -140,6 +144,7 @@
           <div id="tv-date-masehi" style="font-weight:800;color:var(--gold-300);font-size:1rem;"></div>
           <div id="tv-date-hijri" style="font-size:0.86rem;color:#dff1ea;"></div>
         </div>
+        <button type="button" id="tv-audio-btn" class="btn btn-gold btn-sm" data-murottal-skip-auto="1"></button>
         <button type="button" id="tv-close-btn" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28);color:#fff;"></button>
       </div>
     </div>
@@ -309,8 +314,28 @@
     </div>
   </div>
 
+  <!-- ==================== PERSISTENT FLOATING MUROTTAL MINI-PLAYER ==================== -->
+  <div id="murottal-mini-bar" class="murottal-mini-bar no-print" role="region" aria-label="Pemutar Murottal 24 Jam" data-murottal-skip-auto="1">
+    <div id="mp-info-area" class="mp-info" title="Buka halaman semua chanel Murottal 24 Jam">
+      <div class="mp-wave-badge">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      </div>
+      <div class="mp-text">
+        <div id="mp-channel-name" class="mp-name">Syaikh Abdurrahman As-Sudais</div>
+        <div id="mp-channel-status" class="mp-status">Makkah (Haram) • Siap Diputar</div>
+      </div>
+    </div>
+    <div class="mp-controls">
+      <button type="button" id="mp-prev-btn" class="mp-btn mp-hide-xs" aria-label="Chanel Sebelumnya"></button>
+      <button type="button" id="mp-play-btn" class="mp-btn mp-btn--play" aria-label="Putar Murottal"></button>
+      <button type="button" id="mp-next-btn" class="mp-btn mp-hide-xs" aria-label="Chanel Berikutnya"></button>
+      <button type="button" id="mp-mute-btn" class="mp-btn mp-hide-xs" aria-label="Bisu"></button>
+      <button type="button" id="mp-open-page-btn" class="mp-btn" title="Lihat Semua Chanel Murottal"></button>
+    </div>
+  </div>
+
   <div id="toast-container" class="toast-container no-print"></div>
 
-  <script type="module" src="js/app.js?v=20261231"></script>
+  <script type="module" src="js/app.js?v=20270101"></script>
 </body>
 </html>

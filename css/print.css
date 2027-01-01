@@ -22,6 +22,7 @@
   .mobile-overlay,
   .app-footer,
   .toast-container,
+  .murottal-mini-bar,
   .tv-overlay {
     display: none !important;
   }

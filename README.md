@@ -86,3 +86,9 @@ Lalu buka `http://localhost:8080` di browser. (Atau deploy langsung ke GitHub Pa
      3. Password langsung aktif di perangkat tersebut (hash SHA-256).
      4. Agar berlaku di **semua HP/laptop**, klik **Salin Kode** lalu tempel ke dalam `adminAuth.accounts: [ ... ]` pada `config/masjid.config.js` di GitHub → **Commit changes**.
    - Klik **Kunci** untuk mengunci kembali Mode Admin ke Mode Publik. *(Catatan: pada web statis GitHub/Netlify, password client-side ini menjaga dari klik/ubah tidak sengaja oleh jamaah; gunakan selalu hash SHA-256 agar password asli tidak tampil di source GitHub.)*
+
+8. **Murottal & Radio Haramain 24 Jam (Gratis / Bebas Iklan):**
+   - Tersedia **36 chanel terkurasi** (`Makkah/Haram`, `Madinah/Nabawi`, `Qari Dunia`, `Dzikir & Tematik`, dan `Radio Nasional`) + tombol **Muat 178+ Radio Dunia** yang langsung mengambil direktori terbuka gratis dari API `mp3quran.net/api/v3/radios`.
+   - Mini-player mengambang di bawah layar **terus berputar** saat Anda berpindah menu atau membuka **Mode Layar TV Masjid**.
+   - **Auto-Nyala:** secara default mencoba memutar otomatis; bila diblokir kebijakan autoplay browser modern (Chrome/Safari/HP), audio otomatis menyala pada sentuhan/klik pertama dan dapat dimatikan lewat centang **Auto-Nyala**.
+   - Seluruh daftar URL dapat ditambah/diubah di bagian `murottal` pada `config/masjid.config.js`.

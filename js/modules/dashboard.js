@@ -65,7 +65,10 @@ export function renderDashboard(container, { navigateTo }) {
           </p>
           <div class="hero-cta-row">
             <button type="button" class="btn btn-gold" data-dash-nav="kas">${icon('heart', 'sm')} Salurkan Infak & QRIS</button>
-            <a class="btn btn-outline" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28);color:#fff;" href="${waIntroUrl}" target="_blank" rel="noopener noreferrer">
+            <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.14);border-color:rgba(223,190,104,0.48);color:#fff;" data-dash-nav="murottal">
+              ${icon('radio', 'sm')} Murottal Haramain 24 Jam
+            </button>
+            <a class="btn btn-outline" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.26);color:#fff;" href="${waIntroUrl}" target="_blank" rel="noopener noreferrer">
               ${icon('whatsapp', 'sm')} Hubungi Takmir
             </a>
           </div>

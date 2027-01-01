@@ -445,5 +445,64 @@ export const MASJID_CONFIG = {
       //   password: ''
       // }
     ]
+  },
+
+  /**
+   * Konfigurasi Chanel Murottal & Radio Haramain 24 Jam (Gratis / Free)
+   * Seluruh URL backup.qurango.net terverifikasi live HTTPS/2 (HTTP 200, audio/mpeg, CORS *).
+   * API resmi MP3Quran menyediakan 178+ stasiun radio Al-Qur'an gratis dari seluruh dunia.
+   */
+  murottal: {
+    autoPlayDefault: true, // Coba otomatis putar; jika diblokir browser, menyala pada sentuhan pertama
+    defaultChannelId: 'haram-sudais',
+    defaultVolume: 0.8,
+    directoryApiUrl: 'https://www.mp3quran.net/api/v3/radios?language=eng',
+    channels: [
+      // === HARAMAIN: MAKKAH AL-MUKARRAMAH (MASJIDIL HARAM) ===
+      { id: 'haram-sudais', nama: 'Syaikh Abdurrahman As-Sudais', kategori: 'Makkah (Haram)', negara: 'Arab Saudi', desc: 'Imam Besar Masjidil Haram, Makkah — Murottal 24 Jam', url: 'https://backup.qurango.net/radio/abdulrahman_alsudaes', bitrate: '128 kbps', featured: true },
+      { id: 'haram-shuraim', nama: 'Syaikh Saud Asy-Syuraim', kategori: 'Makkah (Haram)', negara: 'Arab Saudi', desc: 'Imam Masjidil Haram, Makkah — Tartil tenang 24 Jam', url: 'https://backup.qurango.net/radio/saud_alshuraim', bitrate: '128 kbps', featured: true },
+      { id: 'haram-maher', nama: "Syaikh Maher Al-Mu'aiqly", kategori: 'Makkah (Haram)', negara: 'Arab Saudi', desc: 'Imam Masjidil Haram, Makkah — Bacaan merdu & hangat', url: 'https://backup.qurango.net/radio/maher', bitrate: '128 kbps', featured: true },
+      { id: 'haram-bandar', nama: 'Syaikh Bandar Balilah', kategori: 'Makkah (Haram)', negara: 'Arab Saudi', desc: 'Imam Masjidil Haram, Makkah — Khusyuk & syahdu', url: 'https://backup.qurango.net/radio/bandar_balilah', bitrate: '128 kbps', featured: true },
+      { id: 'haram-dosari', nama: 'Syaikh Yasser Ad-Dosari', kategori: 'Makkah (Haram)', negara: 'Arab Saudi', desc: 'Imam Masjidil Haram, Makkah — Penuh penghayatan', url: 'https://backup.qurango.net/radio/yasser_aldosari', bitrate: '128 kbps' },
+      { id: 'haram-juhany', nama: 'Syaikh Abdullah Al-Juhany', kategori: 'Makkah (Haram)', negara: 'Arab Saudi', desc: 'Imam Masjidil Haram, Makkah — Murottal 24 Jam', url: 'https://backup.qurango.net/radio/abdullah_aljohany', bitrate: '128 kbps' },
+      { id: 'haram-alijaber', nama: 'Syaikh Ali Jaber (Rahimahullah)', kategori: 'Makkah (Haram)', negara: 'Arab Saudi', desc: 'Mantan Imam Masjidil Haram — Legendaris & menyentuh', url: 'https://backup.qurango.net/radio/ali_jaber', bitrate: '128 kbps' },
+      { id: 'haram-jileel', nama: 'Syaikh Khalid Al-Jileel', kategori: 'Makkah (Haram)', negara: 'Arab Saudi', desc: 'Qari ternama Riyadh/Haramain — Suara dalam & jernih', url: 'https://backup.qurango.net/radio/khalid_aljileel', bitrate: '128 kbps' },
+
+      // === HARAMAIN: MADINAH AL-MUNAWWARAH (MASJID NABAWI) ===
+      { id: 'nabawi-hudzaifi', nama: 'Syaikh Ali Al-Hudzaifi', kategori: 'Madinah (Nabawi)', negara: 'Arab Saudi', desc: 'Imam Besar Masjid Nabawi, Madinah — Tajwid presisi', url: 'https://backup.qurango.net/radio/ali_alhuthaifi', bitrate: '128 kbps', featured: true },
+      { id: 'nabawi-qasim', nama: 'Syaikh Abdulmohsen Al-Qasim', kategori: 'Madinah (Nabawi)', negara: 'Arab Saudi', desc: 'Imam Masjid Nabawi, Madinah — Murottal 24 Jam', url: 'https://backup.qurango.net/radio/abdulmohsen_alqasim', bitrate: '128 kbps', featured: true },
+      { id: 'nabawi-budair', nama: 'Syaikh Salah Al-Budair', kategori: 'Madinah (Nabawi)', negara: 'Arab Saudi', desc: 'Imam Masjid Nabawi, Madinah — Tenang & meneduhkan', url: 'https://backup.qurango.net/radio/salah_albudair', bitrate: '128 kbps' },
+      { id: 'nabawi-ayyub', nama: 'Syaikh Muhammad Ayyub', kategori: 'Madinah (Nabawi)', negara: 'Arab Saudi', desc: 'Mantan Imam Masjid Nabawi — Irama Hijazi khas Madinah', url: 'https://backup.qurango.net/radio/mohammed_ayyub', bitrate: '128 kbps' },
+
+      // === QARI DUNIA (KUWAIT, MESIR, MAROKO, UEA, SUDAN, OMAN) ===
+      { id: 'dunia-afasy', nama: 'Syaikh Mishary Rashid Al-Afasy', kategori: 'Qari Dunia', negara: 'Kuwait', desc: 'Qari paling populer di dunia & Indonesia', url: 'https://backup.qurango.net/radio/mishary_alafasi', bitrate: '128 kbps', featured: true },
+      { id: 'dunia-ghamdi', nama: 'Syaikh Saad Al-Ghamdi', kategori: 'Qari Dunia', negara: 'Arab Saudi', desc: 'Bacaan lembut cocok menemani aktivitas harian', url: 'https://backup.qurango.net/radio/saad_alghamdi', bitrate: '128 kbps' },
+      { id: 'dunia-hussary', nama: 'Syaikh Mahmoud Khalil Al-Hussary', kategori: 'Qari Dunia', negara: 'Mesir', desc: 'Rujukan tajwid & tahsin klasik Mesir (Radio Kairo)', url: 'https://backup.qurango.net/radio/mahmoud_khalil_alhussary', bitrate: '128 kbps' },
+      { id: 'dunia-minshawi', nama: 'Syaikh Muhammad Siddiq Al-Minshawi', kategori: 'Qari Dunia', negara: 'Mesir', desc: 'Qari legendaris Mesir penuh kekhusyukan', url: 'https://backup.qurango.net/radio/mohammed_siddiq_alminshawi', bitrate: '128 kbps' },
+      { id: 'dunia-abdulbasit', nama: 'Syaikh Abdulbasit Abdussamad (Mujawwad)', kategori: 'Qari Dunia', negara: 'Mesir', desc: 'Mujawwad klasik abadi yang dikenal di seluruh dunia', url: 'https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad', bitrate: '128 kbps' },
+      { id: 'dunia-abdulbasit-m', nama: 'Syaikh Abdulbasit Abdussamad (Murattal)', kategori: 'Qari Dunia', negara: 'Mesir', desc: 'Versi murattal ringan & tenang', url: 'https://backup.qurango.net/radio/abdulbasit_abdulsamad', bitrate: '128 kbps' },
+      { id: 'dunia-qazabri', nama: 'Syaikh Omar Al-Qazabri', kategori: 'Qari Dunia', negara: 'Maroko', desc: 'Imam Masjid Hassan II Casablanca — Riwayat Warsh', url: 'https://backup.qurango.net/radio/omar_alqazabri', bitrate: '128 kbps' },
+      { id: 'dunia-tunaiji', nama: 'Syaikh Khalifa Al-Tunaiji', kategori: 'Qari Dunia', negara: 'UEA', desc: 'Qari Uni Emirat Arab dengan makhraj sangat jelas', url: 'https://backup.qurango.net/radio/khalifa_altunaiji', bitrate: '128 kbps' },
+      { id: 'dunia-noreen', nama: 'Syaikh Noreen Mohammed Siddiq', kategori: 'Qari Dunia', negara: 'Sudan', desc: 'Cengkok khas Sudan yang menyentuh hati', url: 'https://backup.qurango.net/radio/nourin_siddig', bitrate: '128 kbps' },
+      { id: 'dunia-hazza', nama: 'Syaikh Hazza Al-Balushi', kategori: 'Qari Dunia', negara: 'Oman', desc: 'Qari muda Oman bersuara lembut menenangkan', url: 'https://backup.qurango.net/radio/hazza', bitrate: '128 kbps' },
+      { id: 'dunia-qatami', nama: 'Syaikh Nasser Al-Qatami', kategori: 'Qari Dunia', negara: 'Arab Saudi', desc: 'Tilawah penuh emosi & tadabbur', url: 'https://backup.qurango.net/radio/nasser_alqatami', bitrate: '128 kbps' },
+      { id: 'dunia-idrees', nama: 'Syaikh Idris Abkar', kategori: 'Qari Dunia', negara: 'UEA / Yaman', desc: 'Tilawah kuat & syahdu', url: 'https://backup.qurango.net/radio/idrees_abkr', bitrate: '128 kbps' },
+      { id: 'dunia-fares', nama: 'Syaikh Fares Abbad', kategori: 'Qari Dunia', negara: 'Yaman', desc: 'Murottal jernih & fasih 24 Jam', url: 'https://backup.qurango.net/radio/fares_abbad', bitrate: '128 kbps' },
+
+      // === DZIKIR & SIARAN TEMATIK 24 JAM ===
+      { id: 'tema-mix', nama: 'Radio Utama Campuran Qari Dunia', kategori: 'Dzikir & Tematik', negara: 'Internasional', desc: 'Rotasi otomatis berbagai imam Haramain & dunia 24 Jam', url: 'https://backup.qurango.net/radio/mix', bitrate: '128 kbps', featured: true },
+      { id: 'tema-sabah', nama: 'Dzikir Pagi (Adzkar Sabah)', kategori: 'Dzikir & Tematik', negara: 'Internasional', desc: 'Bacaan dzikir pagi sesuai sunnah 24 Jam', url: 'https://backup.qurango.net/radio/athkar_sabah', bitrate: '128 kbps' },
+      { id: 'tema-masa', nama: 'Dzikir Petang (Adzkar Masa)', kategori: 'Dzikir & Tematik', negara: 'Internasional', desc: 'Bacaan dzikir sore/petang sesuai sunnah 24 Jam', url: 'https://backup.qurango.net/radio/athkar_masa', bitrate: '128 kbps' },
+      { id: 'tema-sakeenah', nama: 'Ayat-Ayat Penenang Hati (Sakinah)', kategori: 'Dzikir & Tematik', negara: 'Internasional', desc: 'Pilihan ayat ketenangan jiwa tanpa henti', url: 'https://backup.qurango.net/radio/sakeenah', bitrate: '128 kbps' },
+      { id: 'tema-baqarah', nama: 'Surah Al-Baqarah Non-Stop', kategori: 'Dzikir & Tematik', negara: 'Internasional', desc: 'Pembacaan Surah Al-Baqarah bergantian berbagai qari', url: 'https://backup.qurango.net/radio/albaqarah', bitrate: '128 kbps' },
+      { id: 'tema-mulk', nama: 'Surah Al-Mulk Non-Stop', kategori: 'Dzikir & Tematik', negara: 'Internasional', desc: 'Surah Al-Mulk 24 Jam untuk murojaah & pengantar malam', url: 'https://backup.qurango.net/radio/Surah_Al-Mulk', bitrate: '128 kbps' },
+      { id: 'tema-ruqyah', nama: "Ruqyah Syar'iyah", kategori: 'Dzikir & Tematik', negara: 'Internasional', desc: 'Ayat-ayat ruqyah perlindungan diri & keluarga', url: 'https://backup.qurango.net/radio/roqiah', bitrate: '128 kbps' },
+      { id: 'tema-tafseer', nama: "Tafsir Al-Qur'an (Arab)", kategori: 'Dzikir & Tematik', negara: 'Internasional', desc: 'Siaran tafsir & tadabbur Al-Qur\'an 24 Jam', url: 'https://backup.qurango.net/radio/tafseer', bitrate: '128 kbps' },
+      { id: 'tema-eid', nama: 'Takbir Hari Raya (Idul Fitri & Adha)', kategori: 'Dzikir & Tematik', negara: 'Internasional', desc: 'Gema takbir Idul Fitri & Idul Adha non-stop', url: 'https://backup.qurango.net/radio/eid', bitrate: '128 kbps' },
+
+      // === RADIO NASIONAL (BROADCAST LANGSUNG) ===
+      { id: 'nat-saudi', nama: "Radio Al-Qur'an Arab Saudi (Live)", kategori: 'Radio Nasional', negara: 'Arab Saudi', desc: 'Siaran resmi Radio Quran Arab Saudi (otomatis fallback bila redirect HTTP diblokir browser)', url: 'https://stream.radiojar.com/0tpy1h0kxtzuv', bitrate: 'Live' },
+      { id: 'nat-cairo', nama: "Radio Al-Qur'an Kairo (Live)", kategori: 'Radio Nasional', negara: 'Mesir', desc: 'Siaran legendaris Idza\'atul Quran Kairo 98.2 FM (otomatis fallback bila redirect HTTP diblokir browser)', url: 'https://stream.radiojar.com/8s5u5tpdtwzuv', bitrate: 'Live' }
+    ]
   }
 };

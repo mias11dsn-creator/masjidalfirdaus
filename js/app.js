@@ -47,6 +47,7 @@ import {
 } from './utils.js';
 
 import { renderDashboard, updateDashboardClockAndPrayer, getHeroSlideInfo } from './modules/dashboard.js';
+import { renderMurottal, initMurottalEngine, toggleMurottalPlay, onMurottalChange, getMurottalState } from './modules/murottal.js';
 import { renderJadwal } from './modules/jadwal.js';
 import { renderKas } from './modules/kas.js';
 import { renderZakatQurban } from './modules/zakat-qurban.js';
@@ -56,6 +57,7 @@ import { renderKopSurat } from './modules/kop-surat.js';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Beranda', title: 'Beranda Takmir', iconName: 'home', render: renderDashboard },
+  { id: 'murottal', label: 'Murottal 24 Jam', title: 'Murottal & Radio Haramain 24 Jam', iconName: 'radio', render: renderMurottal },
   { id: 'jadwal', label: 'Jadwal & Imam', title: 'Jadwal Kajian & Imam Harian', iconName: 'calendar', render: renderJadwal },
   { id: 'kas', label: 'Kas & Infak', title: 'Keuangan Kas & Infak QRIS', iconName: 'wallet', render: renderKas },
   { id: 'zakat-qurban', label: 'Zakat & Qurban', title: 'Zakat Fitrah & Qurban', iconName: 'gift', render: renderZakatQurban },
@@ -429,6 +431,7 @@ function bindGlobalEvents() {
   document.getElementById('sidebar-tv-btn')?.addEventListener('click', openTvMode);
   document.getElementById('topbar-tv-btn')?.addEventListener('click', openTvMode);
   document.getElementById('tv-close-btn')?.addEventListener('click', closeTvMode);
+  document.getElementById('tv-audio-btn')?.addEventListener('click', toggleMurottalPlay);
 
   document.getElementById('footer-reset-btn')?.addEventListener('click', () => {
     openConfirmModal({
@@ -465,7 +468,14 @@ function bindGlobalEvents() {
   });
 }
 
-// Subscribe ke perubahan state & jadwal sholat
+function updateTvAudioButton(snap = getMurottalState()) {
+  const btn = document.getElementById('tv-audio-btn');
+  if (!btn) return;
+  const label = snap.playing ? 'Jeda Murottal' : snap.status === 'loading' ? 'Memuat...' : 'Putar Murottal';
+  btn.innerHTML = `${icon(snap.playing ? 'pause' : 'volume2', 'xs')} ${label}`;
+}
+
+// Subscribe ke perubahan state, jadwal sholat & status murottal
 subscribe(() => {
   const meta = NAV_ITEMS.find(n => n.id === currentView);
   const el = document.getElementById(`view-${currentView}`);
@@ -475,6 +485,10 @@ subscribe(() => {
 
 onPrayerScheduleUpdate(() => {
   tickClock(true);
+});
+
+onMurottalChange((snap) => {
+  updateTvAudioButton(snap);
 });
 
 // Bootstrapping
@@ -491,4 +505,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setInterval(() => tickClock(false), 1000);
   // Muat jadwal sholat Kemenag RI secara asynchronous (cache → API → fallback offline)
   loadPrayerSchedule(false);
+  // Inisialisasi engine Murottal Haramain 24 Jam (smart auto-nyala + mini-player persisten)
+  updateTvAudioButton();
+  initMurottalEngine({ navigateTo });
 });
